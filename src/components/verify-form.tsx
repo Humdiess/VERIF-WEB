@@ -14,7 +14,7 @@ export default function VerifyForm() {
     e.preventDefault();
     if (!certId.trim()) return;
     setIsLoading(true);
-    router.push(`/verify/${certId.trim()}`);
+    router.push(`/verify?id=${certId.trim()}`);
   };
 
   return (

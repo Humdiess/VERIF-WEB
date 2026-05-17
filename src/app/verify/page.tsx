@@ -56,7 +56,7 @@ export default async function VerifyPage({
   return (
     <>
       <Navbar />
-      <main className="flex-1 py-12 px-6">
+      <main className="flex-1 py-8 px-0 sm:py-12">
         <VerifyPageClient certificate={certificate} hasQuery={!!id} />
       </main>
       <Footer />

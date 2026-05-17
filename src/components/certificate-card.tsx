@@ -102,25 +102,25 @@ export default function CertificateCard({ certificate }: CertificateCardProps) {
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5 }}
-      className="w-full max-w-2xl mx-auto"
+      className="w-full"
     >
       {/* Status Header */}
-      <div className="mb-6 flex items-center justify-center gap-3">
-        <div className="flex h-12 w-12 items-center justify-center rounded-full bg-success-light">
-          <ShieldCheck className="h-6 w-6 text-success" />
+      <div className="mb-5 flex items-center justify-center gap-3 px-4 sm:px-0">
+        <div className="flex h-10 w-10 items-center justify-center rounded-full bg-success-light shrink-0 sm:h-12 sm:w-12">
+          <ShieldCheck className="h-5 w-5 text-success sm:h-6 sm:w-6" />
         </div>
         <div>
-          <h2 className="text-lg font-semibold text-foreground">
+          <h2 className="text-base font-semibold text-foreground sm:text-lg">
             Sertifikat Terverifikasi
           </h2>
-          <p className="text-sm text-muted-foreground">
+          <p className="text-xs text-muted-foreground sm:text-sm">
             Sertifikat ini asli dan valid
           </p>
         </div>
       </div>
 
       {/* Certificate Details */}
-      <div className="rounded-2xl border border-border bg-white overflow-hidden">
+      <div className="rounded-none border-y border-border bg-white overflow-hidden sm:rounded-2xl sm:border">
         {/* Header */}
         <div className="border-b border-border px-6 py-4 flex items-center justify-between">
           <h3 className="text-sm font-semibold text-foreground">
@@ -138,16 +138,16 @@ export default function CertificateCard({ certificate }: CertificateCardProps) {
           {fields.map((field) => (
             <div
               key={field.label}
-              className="flex items-center gap-4 px-6 py-4"
+              className="flex items-center gap-3 px-4 py-3.5 sm:gap-4 sm:px-6 sm:py-4"
             >
-              <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-muted text-muted-foreground shrink-0">
+              <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-muted text-muted-foreground shrink-0 sm:h-9 sm:w-9">
                 {field.icon}
               </div>
               <div className="min-w-0 flex-1">
                 <p className="text-xs font-medium text-muted-foreground">
                   {field.label}
                 </p>
-                <p className="mt-0.5 text-sm font-medium text-foreground truncate">
+                <p className="mt-0.5 text-sm font-medium text-foreground break-words">
                   {field.value}
                 </p>
               </div>
@@ -158,16 +158,16 @@ export default function CertificateCard({ certificate }: CertificateCardProps) {
       </div>
 
       {/* Security Information */}
-      <div className="mt-4 rounded-2xl border border-border bg-white overflow-hidden">
-        <div className="border-b border-border px-6 py-4">
+      <div className="mt-3 rounded-none border-y border-border bg-white overflow-hidden sm:mt-4 sm:rounded-2xl sm:border">
+        <div className="border-b border-border px-4 py-3.5 sm:px-6 sm:py-4">
           <h3 className="text-sm font-semibold text-foreground">
             Informasi Keamanan
           </h3>
         </div>
         <div className="divide-y divide-border">
           {securityFields.map((field) => (
-            <div key={field.label} className="px-6 py-4">
-              <div className="flex items-center gap-3 mb-2">
+            <div key={field.label} className="px-4 py-3.5 sm:px-6 sm:py-4">
+              <div className="flex items-center gap-2.5 mb-2 sm:gap-3">
                 <div className="flex h-7 w-7 items-center justify-center rounded-md bg-muted text-muted-foreground shrink-0">
                   {field.icon}
                 </div>
@@ -176,7 +176,7 @@ export default function CertificateCard({ certificate }: CertificateCardProps) {
                 </p>
                 <CopyButton text={field.value} />
               </div>
-              <p className="font-mono text-xs text-foreground/70 break-all leading-relaxed pl-10">
+              <p className="font-mono text-[11px] text-foreground/70 break-all leading-relaxed pl-9 sm:text-xs sm:pl-10">
                 {field.value || "—"}
               </p>
             </div>

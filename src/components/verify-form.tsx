@@ -74,32 +74,38 @@ export default function VerifyForm() {
         className="w-full max-w-xl mx-auto"
       >
         <div className="relative group">
-          <div className="absolute inset-0 rounded-2xl bg-linear-to-r from-gray-200 via-gray-100 to-gray-200 opacity-0 group-focus-within:opacity-100 transition-opacity duration-300 -m-[1px]" />
-          <div className="relative flex items-center rounded-2xl border border-border bg-white shadow-sm transition-shadow duration-300 group-focus-within:shadow-lg group-focus-within:border-gray-300">
-            <Search className="ml-4 h-4 w-4 text-muted-foreground/50 shrink-0 sm:ml-5 sm:h-5 sm:w-5" />
-            <input
-              type="text"
-              value={certId}
-              onChange={(e) => setCertId(e.target.value)}
-              placeholder="Masukkan ID atau Nomor Sertifikat..."
-              className="flex-1 min-w-0 bg-transparent px-3 py-4 text-sm placeholder:text-muted-foreground/40 focus:outline-none sm:px-4 sm:py-4.5 sm:text-[15px]"
-              id="verify-input"
-            />
+          {/* Subtle gradient border effect on desktop when focused */}
+          <div className="absolute inset-0 rounded-2xl bg-linear-to-r from-gray-200 via-gray-100 to-gray-200 opacity-0 group-focus-within:opacity-100 transition-opacity duration-300 -m-[1px] hidden sm:block" />
+          
+          <div className="relative flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-0 sm:rounded-2xl sm:border sm:border-border sm:bg-white sm:shadow-sm sm:transition-shadow sm:duration-300 sm:group-focus-within:shadow-lg sm:group-focus-within:border-gray-300">
+            
+            {/* Input container */}
+            <div className="flex items-center rounded-2xl border border-border bg-white shadow-sm sm:border-0 sm:shadow-none sm:bg-transparent flex-1">
+              <Search className="ml-4 h-4 w-4 text-muted-foreground/50 shrink-0 sm:ml-5 sm:h-5 sm:w-5" />
+              <input
+                type="text"
+                value={certId}
+                onChange={(e) => setCertId(e.target.value)}
+                placeholder="Masukkan ID atau Nomor Sertifikat..."
+                className="flex-1 min-w-0 bg-transparent px-3 py-4 text-sm placeholder:text-muted-foreground/40 focus:outline-none sm:px-4 sm:py-4.5 sm:text-[15px]"
+                id="verify-input"
+              />
+            </div>
 
             {/* Divider */}
-            <div className="h-5 w-px bg-border shrink-0 ml-2" />
+            <div className="hidden sm:block h-5 w-px bg-border shrink-0 ml-2" />
 
             {/* Submit button */}
             <button
               type="submit"
               disabled={!certId.trim() || isLoading}
-              className="mr-2 ml-3 flex h-9 items-center gap-1.5 rounded-xl bg-foreground px-3.5 text-sm font-medium text-white transition-all duration-200 hover:bg-foreground/90 disabled:opacity-30 disabled:cursor-not-allowed shrink-0 sm:h-10 sm:gap-2 sm:px-5"
+              className="w-full sm:w-auto flex h-12 sm:h-10 items-center justify-center gap-1.5 rounded-2xl sm:rounded-xl bg-foreground px-5 text-sm font-medium text-white transition-all duration-200 hover:bg-foreground/90 disabled:opacity-30 disabled:cursor-not-allowed shrink-0 sm:mr-2 sm:ml-3 sm:gap-2"
             >
               {isLoading ? (
                 <Loader2 className="h-4 w-4 animate-spin" />
               ) : (
                 <>
-                  <span className="hidden sm:inline">Verifikasi</span>
+                  <span className="font-semibold text-xs sm:text-sm">Verifikasi</span>
                   <ArrowRight className="h-3.5 w-3.5" />
                 </>
               )}
